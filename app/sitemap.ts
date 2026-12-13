@@ -10,18 +10,44 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     : undefined;
 
   const routes: MetadataRoute.Sitemap = [
-    ...['', '/posts', '/tags', '/rss.xml'].map((route) => ({
-      url: `${siteConfig.url}${route}`,
+    {
+      url: siteConfig.url,
       lastModified: latestPostDate,
-    })),
-    { url: `${siteConfig.url}/projects` },
-    { url: `${siteConfig.url}/about` },
+      changeFrequency: 'weekly',
+      priority: 1,
+    },
+    {
+      url: `${siteConfig.url}/posts`,
+      lastModified: latestPostDate,
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+    {
+      url: `${siteConfig.url}/projects`,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: `${siteConfig.url}/tags`,
+      lastModified: latestPostDate,
+      changeFrequency: 'weekly',
+      priority: 0.6,
+    },
+    {
+      url: `${siteConfig.url}/about`,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
   ];
 
-  const posts = postsMetadata.map(({ slug, frontmatter }) => ({
-    url: `${siteConfig.url}/posts/${slug}`,
-    lastModified: new Date(frontmatter.date),
-  }));
+  const posts: MetadataRoute.Sitemap = postsMetadata.map(
+    ({ slug, frontmatter }) => ({
+      url: `${siteConfig.url}/posts/${slug}`,
+      lastModified: new Date(frontmatter.date),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    }),
+  );
 
   return [...routes, ...posts];
 }

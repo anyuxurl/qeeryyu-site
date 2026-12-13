@@ -1,12 +1,47 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { IconArrowUpRight } from '@tabler/icons-react';
 
 import { getFeaturedPostsMetadata } from '@/lib/content';
+import { JsonLd } from '@/components/json-ld';
 import { PostList } from '@/components/post-list';
 import { WechatCopy } from '@/components/wechat-copy';
 import { projects } from '@/data/projects';
 import siteConfig from '@/site.config';
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    url: '/',
+  },
+};
+
+const homeJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${siteConfig.url}/#website`,
+      url: siteConfig.url,
+      name: siteConfig.title,
+      description: siteConfig.description,
+      inLanguage: 'zh-CN',
+      publisher: { '@id': `${siteConfig.url}/#person` },
+    },
+    {
+      '@type': 'Person',
+      '@id': `${siteConfig.url}/#person`,
+      name: siteConfig.author.name,
+      url: siteConfig.url,
+      image: `${siteConfig.url}${siteConfig.author.avatar}`,
+      description: siteConfig.description,
+      sameAs: Object.values(siteConfig.links),
+    },
+  ],
+};
 
 export default async function HomePage() {
   const featuredPosts = await getFeaturedPostsMetadata();
@@ -14,6 +49,7 @@ export default async function HomePage() {
 
   return (
     <div className="mx-auto max-w-prose space-y-14">
+      <JsonLd data={homeJsonLd} />
       {/* 个人名片区 */}
       <section aria-label="简介" className="space-y-5">
         <div className="flex items-center justify-between gap-6 max-[520px]:flex-col-reverse max-[520px]:items-start max-[520px]:gap-4">

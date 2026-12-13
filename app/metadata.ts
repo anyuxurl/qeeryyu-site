@@ -8,7 +8,9 @@ export const globalMetadata: Metadata = {
     template: `%s | ${siteConfig.title}`,
   },
   description: siteConfig.description,
+  keywords: ['qeeryyu', '个人主页', '博客', 'Vibe Coding', '开源项目'],
   authors: [{ name: siteConfig.author.name, url: siteConfig.url }],
+  creator: siteConfig.author.name,
   twitter: {
     card: 'summary',
     site: siteConfig.twitter.handle,

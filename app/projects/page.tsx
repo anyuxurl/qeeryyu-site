@@ -15,6 +15,12 @@ import {
 export const metadata: Metadata = {
   title: '作品',
   description: '个人作品与自部署实用网站',
+  alternates: {
+    canonical: '/projects',
+  },
+  openGraph: {
+    url: '/projects',
+  },
 };
 
 export default function ProjectsPage() {

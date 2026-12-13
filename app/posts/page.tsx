@@ -7,6 +7,12 @@ import { PostList } from '@/components/post-list';
 export const metadata: Metadata = {
   title: '文章',
   description: '所有文章归档',
+  alternates: {
+    canonical: '/posts',
+  },
+  openGraph: {
+    url: '/posts',
+  },
 };
 
 export default async function PostsPage() {

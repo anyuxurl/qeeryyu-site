@@ -10,6 +10,12 @@ const title = '关于';
 export const metadata: Metadata = {
   title,
   description: '关于 qeeryyu 与这个网站',
+  alternates: {
+    canonical: '/about',
+  },
+  openGraph: {
+    url: '/about',
+  },
 };
 
 export default function AboutPage() {

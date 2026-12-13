@@ -6,6 +6,12 @@ import { getPostsMetadata } from '@/lib/content';
 export const metadata: Metadata = {
   title: '标签',
   description: '按标签归档的文章',
+  alternates: {
+    canonical: '/tags',
+  },
+  openGraph: {
+    url: '/tags',
+  },
 };
 
 export default async function TagsPage() {

@@ -5,8 +5,10 @@ import { IconTag } from '@tabler/icons-react';
 
 import { getPost, getPostsMetadata } from '@/lib/content';
 import { Comments } from '@/components/comments';
+import { JsonLd } from '@/components/json-ld';
 import { MDXContent } from '@/components/mdx';
 import { globalMetadata } from '@/app/metadata';
+import siteConfig from '@/site.config';
 
 import 'katex/dist/katex.min.css';
 
@@ -24,14 +26,25 @@ export const generateMetadata = async ({
 
   const title = frontmatter.title;
   const description = frontmatter.description ?? title;
+  const canonicalPath = `/posts/${slug}`;
 
   return {
     title,
     description,
+    keywords: frontmatter.tags,
+    authors: [{ name: siteConfig.author.name, url: siteConfig.url }],
+    alternates: {
+      canonical: canonicalPath,
+    },
     openGraph: {
       ...globalMetadata.openGraph,
       type: 'article',
+      url: canonicalPath,
+      title,
+      description,
       publishedTime: frontmatter.date,
+      authors: [siteConfig.author.name],
+      tags: frontmatter.tags,
     },
   };
 };
@@ -52,12 +65,40 @@ export default async function PostPage({ params }: PageProps) {
   }
 
   const {
-    frontmatter: { title, date, tags },
+    frontmatter: { title, date, description, tags },
     file,
   } = post;
 
+  const postUrl = `${siteConfig.url}/posts/${slug}`;
+  const articleJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: title,
+    description: description ?? title,
+    datePublished: date,
+    dateModified: date,
+    inLanguage: 'zh-CN',
+    url: postUrl,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': postUrl,
+    },
+    author: {
+      '@type': 'Person',
+      name: siteConfig.author.name,
+      url: siteConfig.url,
+    },
+    publisher: {
+      '@type': 'Person',
+      name: siteConfig.author.name,
+      url: siteConfig.url,
+    },
+    keywords: tags,
+  };
+
   return (
     <>
+      <JsonLd data={articleJsonLd} />
       <article className="prose prose-zinc dark:prose-invert prose-headings:font-black mx-auto max-w-prose">
         <header className="mb-8">
           <h1>

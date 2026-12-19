@@ -32,6 +32,7 @@ export default async function PostsPage() {
           </span>
           <Link
             href="/tags"
+            prefetch={false}
             className="underline decoration-zinc-300 underline-offset-4 transition-colors hover:text-zinc-900 dark:decoration-zinc-700 dark:hover:text-zinc-100"
           >
             按标签浏览

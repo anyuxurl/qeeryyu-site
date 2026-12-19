@@ -17,6 +17,7 @@ export const PostList = ({ posts }: { posts: PostMetadata[] }) => (
         <Link
           className="text-base leading-snug text-zinc-900 decoration-zinc-400 decoration-from-font underline-offset-4 transition-colors hover:underline dark:text-zinc-100 dark:decoration-zinc-500"
           href={`/posts/${post.slug}`}
+          prefetch={false}
         >
           {post.frontmatter.title}
         </Link>

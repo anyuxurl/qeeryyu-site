@@ -119,6 +119,7 @@ export default async function PostPage({ params }: PageProps) {
                   <li key={tag} className="inline-flex items-baseline">
                     <Link
                       href={`/tags#${encodeURIComponent(tag)}`}
+                      prefetch={false}
                       className="inline-flex items-center transition-colors hover:text-zinc-900 dark:hover:text-zinc-100"
                     >
                       <IconTag
@@ -140,6 +141,7 @@ export default async function PostPage({ params }: PageProps) {
       <div className="mx-auto mt-12 max-w-prose border-t border-zinc-200/80 pt-6 text-sm text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
         <Link
           href="/posts"
+          prefetch={false}
           className="transition-colors hover:text-zinc-900 dark:hover:text-zinc-100"
         >
           ← 返回文章列表

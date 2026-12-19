@@ -71,6 +71,7 @@ export default async function TagsPage() {
                 <Link
                   className="text-base text-zinc-900 decoration-zinc-400 underline-offset-4 hover:underline dark:text-zinc-100"
                   href={`/posts/${slug}`}
+                  prefetch={false}
                 >
                   {title}
                 </Link>

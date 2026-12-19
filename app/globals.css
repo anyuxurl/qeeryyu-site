@@ -19,7 +19,9 @@
 }
 
 @theme inline {
-  --font-noto-serif: var(--google-font-noto-serif-sc), var(--font-serif);
+  --font-noto-serif:
+    'Noto Serif CJK SC', 'Source Han Serif SC', 'Songti SC', 'STSong',
+    'SimSun', Georgia, var(--font-serif);
   --font-fira-code: var(--google-font-fira-code), var(--font-mono);
 }
 

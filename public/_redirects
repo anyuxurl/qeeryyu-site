@@ -1,0 +1,5 @@
+# 兼容旧 Hexo 博客的 abbrlink 链接，避免旧外链 404
+/posts/54123814 /posts/about-love 301
+/posts/457f8973 /posts/retro-chat 301
+/posts/698edcdf /posts/restart 301
+/posts/5eb87a8b /posts/start 301

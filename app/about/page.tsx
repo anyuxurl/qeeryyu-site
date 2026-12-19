@@ -53,7 +53,7 @@ export default function AboutPage() {
           最初的博客建于 2023 年，中间断断续续折腾过几个 Hexo
           主题，一直没能好好安顿下来。2026
           年把个人主页和博客统一合并到了这里，使用 Next.js + Tailwind CSS + MDX
-          构建，部署在 Vercel，希望它足够轻盈克制，能陪着我一直写下去。
+          构建，部署在 Cloudflare Pages，希望它足够轻盈克制，能陪着我一直写下去。
         </p>
         <p className="text-sm text-zinc-500 dark:text-zinc-400">
           视觉排版深受{' '}

@@ -3,6 +3,8 @@ import type { MetadataRoute } from 'next';
 import { getPostsMetadata } from '@/lib/content';
 import siteConfig from '@/site.config';
 
+export const dynamic = 'force-static';
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const postsMetadata = await getPostsMetadata();
   const latestPostDate = postsMetadata[0]

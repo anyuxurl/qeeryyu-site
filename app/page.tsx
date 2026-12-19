@@ -121,6 +121,7 @@ export default async function HomePage() {
           </h2>
           <Link
             href="/posts"
+            prefetch={false}
             className="text-xs text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
           >
             全部文章 →
@@ -141,6 +142,7 @@ export default async function HomePage() {
           </h2>
           <Link
             href="/projects"
+            prefetch={false}
             className="text-xs text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
           >
             全部作品与实用网站 →

@@ -1,8 +1,23 @@
 'use client';
 
+import { useEffect } from 'react';
 import { IconMoon, IconSun } from '@tabler/icons-react';
 
 export const ThemeToggle = () => {
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    const onChange = (event: MediaQueryListEvent) => {
+      try {
+        if (localStorage.getItem('theme')) return;
+      } catch {
+        // ignore storage errors in private mode
+      }
+      document.documentElement.classList.toggle('dark', event.matches);
+    };
+    media.addEventListener('change', onChange);
+    return () => media.removeEventListener('change', onChange);
+  }, []);
+
   const toggleTheme = () => {
     const root = document.documentElement;
     const nextDark = !root.classList.contains('dark');

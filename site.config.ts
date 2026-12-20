@@ -30,11 +30,11 @@ const siteConfig = {
    * 填入下方并将 enabled 改为 true 即可启用评论区。
    */
   giscus: {
-    enabled: false,
+    enabled: true,
     repo: 'anyuxurl/qeeryyu-site',
-    repoId: '',
+    repoId: 'R_kgDOWRgvsA',
     category: 'Announcements',
-    categoryId: '',
+    categoryId: 'DIC_kwDOWRgvsM4DN6K3',
     strict: '1',
     reactionsEnabled: '1',
     emitMetadata: '0',

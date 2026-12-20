@@ -114,4 +114,16 @@
   .prose .data-footnote-backref {
     @apply font-fira-code font-normal no-underline;
   }
+
+  .prose :is(h2, h3, h4) {
+    scroll-margin-top: 2rem;
+  }
+
+  .prose .heading-anchor {
+    @apply ml-2 font-fira-code text-sm font-normal text-zinc-400 no-underline opacity-0 transition-opacity hover:text-zinc-700 focus-visible:opacity-100 dark:text-zinc-500 dark:hover:text-zinc-300;
+  }
+
+  .prose :is(h2, h3, h4):hover .heading-anchor {
+    @apply opacity-100;
+  }
 }

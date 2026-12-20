@@ -54,7 +54,7 @@ export default async function TagsPage() {
       </div>
 
       {sortedTags.map(([tag, taggedPosts]) => (
-        <section key={tag} id={encodeURIComponent(tag)} className="scroll-mt-8">
+        <section key={tag} id={tag} className="scroll-mt-8">
           <h2>{tag}</h2>
           <ul className="not-prose space-y-2.5">
             {taggedPosts.map(({ title, slug, date }) => (

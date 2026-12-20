@@ -5,6 +5,8 @@ import { cache } from 'react';
 import { VFile } from 'vfile';
 import { matter } from 'vfile-matter';
 
+import { extractHeadings, type HeadingItem } from '@/lib/headings';
+
 declare module 'vfile' {
   interface DataMap {
     matter?: Record<string, unknown>;
@@ -29,6 +31,33 @@ export type PostMetadata = {
 
 export type Post = PostMetadata & {
   file: VFile;
+  wordCount: number;
+  readingMinutes: number;
+  headings: HeadingItem[];
+  firstImage?: string;
+};
+
+const extractFirstImage = (raw: string): string | undefined => {
+  const match = raw.match(/!\[[^\]]*\]\((\/[^)\s"]+)/);
+  return match?.[1];
+};
+
+const computeReadingStats = (raw: string) => {
+  const plain = raw
+    .replace(/```[\s\S]*?```/g, (block) => block.replace(/```[^\n]*\n?/g, ''))
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/<[^>]+>/g, '')
+    .replace(/[#>*_`~-]/g, ' ');
+
+  const cjkCount = (plain.match(/[\u3400-\u4dbf\u4e00-\u9fff]/g) ?? []).length;
+  const latinWordCount = (
+    plain.match(/[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g) ?? []
+  ).length;
+  const wordCount = cjkCount + latinWordCount;
+  const readingMinutes = Math.max(1, Math.ceil(wordCount / 350));
+
+  return { wordCount, readingMinutes };
 };
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -128,8 +157,30 @@ export const getPost = cache(async (slug: string): Promise<Post> => {
   if (!filePath) {
     throw new Error(`Post not found for slug "${slug}"`);
   }
+  const { frontmatter, file } = await readPostFile(filePath, true);
+  const rawContent = String(file.value);
+  const { wordCount, readingMinutes } = computeReadingStats(rawContent);
+  const headings = extractHeadings(rawContent);
+  const firstImage = extractFirstImage(rawContent);
   return {
     slug,
-    ...(await readPostFile(filePath, true)),
+    frontmatter,
+    file,
+    wordCount,
+    readingMinutes,
+    headings,
+    firstImage,
+  };
+});
+
+export const getAdjacentPosts = cache(async (slug: string) => {
+  const posts = await getPostsMetadata();
+  const index = posts.findIndex((p) => p.slug === slug);
+  if (index === -1) {
+    return { newer: null, older: null };
+  }
+  return {
+    newer: index > 0 ? posts[index - 1] : null,
+    older: index < posts.length - 1 ? posts[index + 1] : null,
   };
 });

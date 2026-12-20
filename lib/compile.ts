@@ -13,12 +13,44 @@ import rehypeShiki from '@shikijs/rehype';
 import rehypeUnwrapImages from 'rehype-unwrap-images';
 
 import { visit } from 'unist-util-visit';
-import type { Element, Root } from 'hast';
+import type { Element, ElementContent, Root } from 'hast';
 import type { VFile } from 'vfile';
 
 import { imageSize } from 'image-size';
 
 import { remarkTransformDirectives } from '@/lib/directives';
+import { createHeadingIdGenerator } from '@/lib/headings';
+
+const extractHastText = (nodes: ElementContent[]): string =>
+  nodes
+    .map((child) => {
+      if (child.type === 'text') return child.value;
+      if (child.type === 'element') return extractHastText(child.children);
+      return '';
+    })
+    .join('');
+
+const rehypeHeadingIds = () => (tree: Root) => {
+  const nextId = createHeadingIdGenerator();
+  visit(tree, 'element', (node: Element) => {
+    if (node.tagName !== 'h2' && node.tagName !== 'h3') return;
+    const text = extractHastText(node.children).trim();
+    if (!text) return;
+
+    const id = nextId(text);
+    node.properties = { ...node.properties, id };
+    node.children.push({
+      type: 'element',
+      tagName: 'a',
+      properties: {
+        href: `#${id}`,
+        className: ['heading-anchor'],
+        ariaLabel: `链接到「${text}」`,
+      },
+      children: [{ type: 'text', value: '#' }],
+    });
+  });
+};
 
 const injectImageSizeAttributes = (node: Element, file: VFile) => {
   if (!node.properties || !node.properties.src) {
@@ -58,6 +90,7 @@ export const mdxOptions = {
     remarkMath,
   ],
   rehypePlugins: [
+    rehypeHeadingIds,
     rehypeUnwrapImages,
     rehypeImageSize,
     rehypeKatex,

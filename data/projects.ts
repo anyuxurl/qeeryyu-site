@@ -20,7 +20,6 @@ export type SelfHostedSite = {
 export const techStack: string[] = [
   'Claude Code',
   'Codex',
-  'GitHub Copilot',
   'ChatGPT',
   'Vibe Coding',
   'Cloudflare',
@@ -51,21 +50,12 @@ export const projects: ProjectItem[] = [
     featured: true,
   },
   {
-    name: 'MP Cover Forge',
-    description:
-      '公众号封面生成器，把 2.35:1 主图与 1:1 方图拼到同一高清画布，支持裁剪与模板。',
-    url: 'https://cover.134687.xyz',
-    repo: 'https://github.com/anyuxurl/mp-cover-forge',
-    image: '/images/shots/mp-cover-forge.jpeg',
-    tags: ['Next.js 16', 'React 19'],
-    featured: true,
-  },
-  {
     name: '好分数 NEXT',
     description: '好分数的现代化增强版，去广告、解锁部分会员功能，成绩查询更清爽。',
     url: 'https://hfs.134687.xyz',
     image: '/images/shots/haofenshu-next.jpeg',
     tags: ['Vue 3', 'TypeScript'],
+    featured: true,
   },
   {
     name: '锤子便签导出助手',
@@ -76,6 +66,16 @@ export const projects: ProjectItem[] = [
     image: '/images/shots/smartisan-notes.png',
     imageFit: 'contain',
     tags: ['Userscript', 'IndexedDB'],
+    featured: true,
+  },
+  {
+    name: 'MP Cover Forge',
+    description:
+      '公众号封面生成器，把 2.35:1 主图与 1:1 方图拼到同一高清画布，支持裁剪与模板。',
+    url: 'https://cover.134687.xyz',
+    repo: 'https://github.com/anyuxurl/mp-cover-forge',
+    image: '/images/shots/mp-cover-forge.jpeg',
+    tags: ['Next.js 16', 'React 19'],
   },
 ];
 

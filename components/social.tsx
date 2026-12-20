@@ -4,6 +4,7 @@ import {
   IconBrandTelegram,
   IconBrandX,
   IconMail,
+  IconRss,
   type Icon as TablerIcon,
 } from '@tabler/icons-react';
 
@@ -60,5 +61,6 @@ export const SocialLinks = () => (
       Icon={IconMail}
     />
     <WechatCopy variant="icon" />
+    <Social href="/rss.xml" title="RSS 订阅" Icon={IconRss} />
   </div>
 );

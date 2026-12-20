@@ -45,7 +45,7 @@ const homeJsonLd = {
 
 export default async function HomePage() {
   const featuredPosts = await getFeaturedPostsMetadata();
-  const featuredProjects = projects.filter((p) => p.featured).slice(0, 3);
+  const featuredProjects = projects.filter((p) => p.featured);
 
   return (
     <div className="mx-auto max-w-prose space-y-14">

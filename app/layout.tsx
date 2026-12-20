@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
-import { Fira_Code } from 'next/font/google';
+import { Fira_Code, Noto_Serif_SC } from 'next/font/google';
 
 import { Logo } from '@/components/logo';
 import { SocialLinks } from '@/components/social';
@@ -14,8 +14,15 @@ import './globals.css';
 export const viewport: Viewport = globalViewport;
 export const metadata: Metadata = globalMetadata;
 
+const notoSerif = Noto_Serif_SC({
+  display: 'swap',
+  variable: '--google-font-noto-serif-sc',
+  adjustFontFallback: false,
+  preload: false,
+  subsets: ['latin'],
+});
+
 const firaCode = Fira_Code({
-  weight: ['400', '500', '600'],
   display: 'swap',
   variable: '--google-font-fira-code',
   adjustFontFallback: false,
@@ -51,7 +58,7 @@ export default function RootLayout({
       </head>
       <body>
         <div
-          className={`mx-auto flex min-h-screen max-w-[700px] min-w-[320px] flex-col px-5 ${firaCode.variable} font-noto-serif`}
+          className={`mx-auto flex min-h-screen max-w-[700px] min-w-[320px] flex-col px-5 ${notoSerif.variable} ${firaCode.variable} font-noto-serif`}
         >
           <header className="mx-auto mt-8 mb-12 flex w-full max-w-prose items-center justify-between gap-4">
             <Link href="/" prefetch={false} aria-label={`首页 | ${siteConfig.title}`}>

@@ -51,10 +51,12 @@ export const projects: ProjectItem[] = [
   },
   {
     name: '好分数 NEXT',
-    description: '好分数的现代化增强版，去广告、解锁部分会员功能，成绩查询更清爽。',
+    description:
+      '基于开源项目改进成绩查询体验，优化加载与异常状态，并补充排名数据的兼容处理。',
     url: 'https://hfs.134687.xyz',
+    repo: 'https://github.com/anyuxurl/HFS-NEXT',
     image: '/images/shots/haofenshu-next.jpeg',
-    tags: ['Vue 3', 'TypeScript'],
+    tags: ['Next.js', 'React'],
     featured: true,
   },
   {

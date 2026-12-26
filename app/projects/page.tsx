@@ -1,10 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import {
-  IconArrowUpRight,
-  IconBrandGithub,
-  IconClock,
-} from '@tabler/icons-react';
+import { IconArrowUpRight, IconBrandGithub } from '@tabler/icons-react';
 
 import {
   projects,
@@ -35,13 +31,12 @@ export default function ProjectsPage() {
         <p className="text-zinc-600 dark:text-zinc-400">
           闲余时刻做的一些小产品与工具，欢迎试用、提建议或一起交流。
         </p>
-        <div
+        <p
           role="note"
-          className="flex items-center gap-2 rounded-md border border-zinc-200/80 bg-zinc-100/70 px-3.5 py-2.5 text-xs text-zinc-600 dark:border-zinc-800 dark:bg-zinc-800/50 dark:text-zinc-400"
+          className="text-xs leading-relaxed text-zinc-500 dark:text-zinc-400"
         >
-          <IconClock size={15} className="shrink-0 text-zinc-400" aria-hidden="true" />
-          <span>{projectsNotice}</span>
-        </div>
+          {projectsNotice}
+        </p>
       </header>
 
       {/* 个人作品 */}
@@ -130,7 +125,7 @@ export default function ProjectsPage() {
                       rel="noreferrer"
                       className="font-noto-serif text-zinc-600 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
                     >
-                      访问 →
+                      {project.url === project.repo ? '查看脚本' : '在线体验'} →
                     </a>
                   </div>
                 </div>
@@ -140,63 +135,59 @@ export default function ProjectsPage() {
         </div>
       </section>
 
-      {/* 自部署实用网站 */}
-      <section aria-labelledby="selfhosted-heading" className="space-y-5">
-        <div className="flex items-baseline justify-between border-b border-zinc-200/80 pb-2 dark:border-zinc-800">
+      {/* 自部署服务 */}
+      <section aria-labelledby="selfhosted-heading" className="space-y-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-zinc-200/80 pb-2 dark:border-zinc-800">
           <h2
             id="selfhosted-heading"
             className="text-sm font-semibold tracking-wide text-zinc-500 dark:text-zinc-400"
           >
-            实用网站
+            自部署服务
           </h2>
           <span className="text-xs text-zinc-400 dark:text-zinc-500">
             优秀开源项目的自部署镜像
           </span>
         </div>
 
-        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
           {selfHostedSites.map((site) => (
             <li
               key={site.name}
-              className="group flex flex-col justify-between rounded-lg border border-zinc-200/80 bg-white/70 p-3.5 transition-colors hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900/40 dark:hover:border-zinc-700"
+              className="group flex items-center justify-between gap-3 text-sm"
             >
-              <div className="flex items-start justify-between gap-2">
-                <a
-                  href={site.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 font-semibold text-zinc-900 decoration-zinc-400 underline-offset-4 hover:underline dark:text-zinc-100"
-                >
-                  {site.name}
-                  <IconArrowUpRight
-                    size={14}
-                    className="shrink-0 text-zinc-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    aria-hidden="true"
-                  />
-                </a>
-                <div className="flex items-center gap-1.5">
-                  {site.note && (
-                    <span className="rounded bg-zinc-100 px-1.5 py-0.5 text-[11px] text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400">
-                      {site.note}
-                    </span>
-                  )}
-                  {site.repo && (
-                    <a
-                      href={site.repo}
-                      target="_blank"
-                      rel="noreferrer"
-                      title="上游源码"
-                      aria-label={`${site.name} 源码`}
-                      className="text-zinc-400 transition-colors hover:text-zinc-900 dark:hover:text-zinc-100"
-                    >
-                      <IconBrandGithub size={15} className="stroke-[1.6px]" />
-                    </a>
-                  )}
-                </div>
+              <a
+                href={site.url}
+                target="_blank"
+                rel="noreferrer"
+                title={site.description}
+                className="inline-flex min-w-0 items-center gap-1 text-zinc-600 decoration-zinc-400 underline-offset-4 hover:text-zinc-900 hover:underline dark:text-zinc-400 dark:hover:text-zinc-100"
+              >
+                {site.name}
+                <IconArrowUpRight
+                  size={14}
+                  className="shrink-0 text-zinc-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </a>
+              <div className="flex shrink-0 items-center gap-1.5">
+                {site.note && (
+                  <span className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                    {site.note}
+                  </span>
+                )}
+                {site.repo && (
+                  <a
+                    href={site.repo}
+                    target="_blank"
+                    rel="noreferrer"
+                    title="上游源码"
+                    aria-label={`${site.name} 上游源码`}
+                    className="text-zinc-400 transition-colors hover:text-zinc-900 dark:hover:text-zinc-100"
+                  >
+                    <IconBrandGithub size={15} className="stroke-[1.6px]" />
+                  </a>
+                )}
               </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
-                {site.description}
-              </p>
             </li>
           ))}
         </ul>
